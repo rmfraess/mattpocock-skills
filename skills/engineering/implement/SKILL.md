@@ -14,6 +14,6 @@ Call the Skill tool with "tdd" where possible, at seams already agreed in the sp
 
 Run checks required by the assignment and repository rules. During each behavior slice, run focused tests and typecheck after changes affecting types or interfaces, rather than after every patch call. At completion, verify the finished change with the required checks. Use narrower final validation only when explicitly established by the assignment or repository rules; otherwise run the full suite. Earlier results count only when their relevant inputs and environment have not changed since the run; pre-edit evidence does not replace final verification. Report failed or unavailable checks honestly.
 
-Once done, identify this run's changed files, including staged, unstaged, and new files, and exclude unrelated changes. Pass the starting revision, exact changed-file inventory, tracked-file diffs, and complete contents of new files to the Skill tool with "code-review". Do not create a commit solely to make uncommitted work visible to the review.
+Once done, commit your work to the current branch.
 
-Commit your work to the current branch.
+Then call the Skill tool with "code-review" to review the work. Commit any fixes on top.
