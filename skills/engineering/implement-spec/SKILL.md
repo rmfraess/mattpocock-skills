@@ -38,6 +38,6 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 7. After all tickets are integrated, run the relevant integration checks and disclose any skipped or unavailable checks. Then call the Skill tool with `code-review` once on the integration branch. Fix verified, actionable findings in a single fresh **implementer subagent**, run focused checks for those fixes, and finish with the integration checks. Do not repeat broad reviews indefinitely.
 
-8. If an authorized draft PR exists, mark it ready only after review fixes and final checks, then read it back to verify its state. The orchestrator owns final tracker transitions: apply only those authorized for this run, then read each item back to verify its state. Do not treat integration or PR readiness as ticket closure. Report the integration branch and distinguish implemented, PR-ready, and closed tickets.
+8. If an authorized draft PR exists, comment the code review's reports on it and mark it ready only after review fixes and final checks, then read it back to verify its state. The orchestrator owns final tracker transitions: apply only those authorized for this run, then read each item back to verify its state. Do not treat integration or PR readiness as ticket closure. Report the integration branch and distinguish implemented, PR-ready, and closed tickets.
 
 9. Remove only worktrees created by this run, and only after their changes are safely integrated. Leave pre-existing worktrees and unfinished or unintegrated work untouched.
