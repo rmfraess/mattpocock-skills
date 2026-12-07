@@ -33,6 +33,7 @@ When the shape of that interface is itself in question (how deep the module is, 
 
 ## Rules of the loop
 
+- **Prove the intended refusal.** Start with a valid request at the public entry point; change only the condition under test. Assert the specific refusal code or reason **and** zero prohibited effects at the system boundary. A parser error can satisfy both “nonzero exit” and “nothing happened” without reaching the guard. When tightening an existing test, run the focused case before fixing its setup so the wrong failure is visible.
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Never refactor while red.** Get to green first, then look for refactor candidates, including deepening modules (small interface, deep implementation; see the `codebase-design` skill). Run the tests after each refactor step.

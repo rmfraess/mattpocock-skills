@@ -25,6 +25,8 @@ Use one of two explicit modes:
 
 For committed-history mode, capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`. Keep this mode unchanged when it is the requested scope.
 
+For a dirty worktree, take before-images of task-owned files before editing, including any already-untracked file the task will modify. Diff the candidate against those images, not against HEAD: HEAD can attribute earlier work to this change. Give both reviewers the same immutable patch and identify any separate acceptance runner and its verified output; distinguish a missing automated regression from missing evidence altogether.
+
 Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty, or confirm the supplied implementation scope is complete and non-empty. A bad ref, empty diff, or incomplete scope should fail here, not inside two parallel sub-agents.
 
 ### 2. Identify the spec source
@@ -82,7 +84,7 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
-Verify each finding's cited location and supporting standard or requirement before reporting it as confirmed. Correct or omit unsupported claims; label claims that cannot be verified. Reconcile the finding count for each axis. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, apply fixes, or repeat broad reviews until none remain, because the two axes are deliberately separate (see _Why two axes_).
+Verify each finding against the snapshot reviewed and the current candidate before reporting it as confirmed. If implementation moved during review, mark the finding still present, already fixed with a passing regression, or unverified. After authorized fixes, rerun the relevant regressions and acceptance check on the final build; report those results separately from what the reviewers inspected. Correct or omit unsupported claims; label claims that cannot be verified. Reconcile the finding count for each axis. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, apply fixes, or repeat broad reviews until none remain, because the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 

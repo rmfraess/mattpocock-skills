@@ -32,7 +32,11 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - preserves checkpoint commits and merges the latest integration branch tip into its own branch before reporting done;
    - reports its branch, final revision, and ticket-owned changed files.
 
-5. Integrate completed worker branches one at a time. Verify each merge on the integration branch and run the relevant checks before recording that ticket as integrated. A ticket is integrated only after its changes are present and those checks pass. Use the original ticket graph to compute the next frontier from verified integration merges, not from tracker closure or a stale blocked-by count.
+5. Verify the worker's exact revision before merging. For a workflow that can write files, launch a process or contact a service, trace every shipped entry point, including acceptance scripts, helper modes and cleanup, to its safety check. Drive a refusal through the outer caller with synthetic inputs and assert **zero prohibited effects**: a helper can report a failed check while its caller continues. Check what a manifest opens, not only what it prints; filtering after a read cannot protect an excluded file.
+
+   Record offline tests and live acceptance separately, with their revisions. If the code that selects the target, authorizes the operation, performs cleanup or collects evidence changed, keep earlier live results as history. When the required live rerun is paused or unauthorized, report the missing proof and keep the ticket unmerged; a green offline suite does not lift that restriction.
+
+   Integrate passing branches one at a time, rerun relevant checks on the integration branch and compute the next frontier from verified merges, not tracker status.
 
 6. When verified merges change the **frontier**, start implementers for newly unblocked tickets in parallel, after confirming their worktrees are isolated. This allows for maximum concurrency.
 
