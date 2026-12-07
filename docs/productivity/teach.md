@@ -35,7 +35,7 @@ What accumulates in that directory:
 | `assets/*` | Reusable components, starting with a shared stylesheet, so the lessons look like one course |
 | `NOTES.md` | Your stated teaching preferences |
 
-Two notes on that list. A glossary suits most topics, but the skill ships a `GLOSSARY-FORMAT.md` that `SKILL.md` no longer links to, so you only get one if you ask ([issue #559](https://github.com/mattpocock/skills/issues/559)). All of it lands in the resolved teaching workspace: an explicitly named or already established course directory, otherwise the current directory. If that directory is clearly an unrelated project, the agent asks where the course should live before writing.
+All of it lands in the directory you ran `/teach` in.
 
 ## Storage strength, not fluency
 
@@ -56,7 +56,7 @@ Lessons are built from **components** in `assets/`: stylesheets, quiz widgets, s
 ## Common questions
 
 **Where does it put the files? Mine ended up in `~/.claude/skills`.**
-In the resolved teaching workspace, not the installed skill folder ([#377](https://github.com/mattpocock/skills/issues/377)). Package format references stay in the skill folder; lessons and other course outputs go in the named or established course directory, falling back to the current directory only when it is a suitable workspace.
+In the directory you ran `/teach` in ([#377](https://github.com/mattpocock/skills/issues/377)).
 
 **Do I stay in one session, or start a new one per lesson?**
 All three approaches work: staying in the same session, re-invoking `/teach` in a new session, or opening a new session in the same folder. Each lesson is its own invocation. The course state lives in the folder, not in the conversation. Common practice is to open a fresh session in the workspace and say `/teach next lesson for <topic>`.

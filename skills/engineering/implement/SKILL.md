@@ -4,15 +4,13 @@ description: "Implement a piece of work based on a spec or set of tickets."
 disable-model-invocation: true
 ---
 
-Implement work that is already agreed in a spec, ticket, or plan settled in the conversation. Do not reopen settled design.
+Implement the work described by the user in the spec or tickets.
 
-Resolve a supplied ticket reference through the configured tracker and state its title before starting. Proceed when it identifies one ticket unambiguously; ask only when genuine ambiguity could select different work.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
-Before editing, capture the starting revision with `git rev-parse HEAD` and the starting worktree status. Keep pre-existing and unrelated changes distinct from this run.
+Call the Skill tool with "tdd" where possible, at pre-agreed seams.
 
-Call the Skill tool with "tdd" where possible, at seams already agreed in the spec, ticket, or conversation. Pass that agreement through as the seam confirmation; do not reconfirm each test or cycle. Pause to agree a seam only when none is agreed or a new or materially changed seam is needed.
-
-Run checks required by the assignment and repository rules. During each behavior slice, run focused tests and typecheck after changes affecting types or interfaces, rather than after every patch call. At completion, verify the finished change with the required checks. Use narrower final validation only when explicitly established by the assignment or repository rules; otherwise run the full suite. Earlier results count only when their relevant inputs and environment have not changed since the run; pre-edit evidence does not replace final verification. Report failed or unavailable checks honestly.
+Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
 Once done, commit your work to the current branch.
 

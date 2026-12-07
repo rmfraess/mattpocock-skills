@@ -1,11 +1,8 @@
 # ADR Format
 
-Place an ADR in the directory that owns the decision:
+ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
-- In a single-context repo, use the root `docs/adr/`.
-- In a multi-context repo with a root `GLOSSARY-MAP.md`, use the context-specific `docs/adr/` described by the map for a context decision. Use root `docs/adr/` for a system-wide decision.
-
-Create the chosen `docs/adr/` directory lazily, only when the first ADR is needed there.
+Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
 ## Template
 
@@ -30,7 +27,7 @@ The code says _what_ the app does, and stays the source of truth for it. An ADR 
 
 ## Numbering
 
-Scan the actual destination directory for its highest existing number and increment by one. Each context-specific directory has its own sequence; do not number from another context's ADRs.
+Scan `docs/adr/` for the highest existing number and increment by one.
 
 ## When to offer an ADR
 

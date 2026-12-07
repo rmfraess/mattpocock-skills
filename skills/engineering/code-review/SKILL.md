@@ -3,9 +3,7 @@ name: code-review
 description: "Use when reviewing code against repo standards and a spec."
 ---
 
-Use this for a branch, PR, work-in-progress changes, or a request to review "since X".
-
-Two-axis review of committed-history diffs or explicit implementation scopes:
+Two-axis review of the changes since a fixed point the user supplies:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
@@ -16,16 +14,13 @@ The issue tracker should have been provided to you. If not, tell the user to run
 
 ## Process
 
-### 1. Establish the review scope
+### 1. Pin the fixed point
 
-Use one of two explicit modes:
+Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-- **Committed history:** use the fixed point the user supplies (a commit SHA, branch, tag, `main`, `HEAD~5`, etc.). If none is supplied for an explicitly identified PR, use its verified base/head metadata: confirm local HEAD matches the PR head and the base resolves, and report the resolved revisions. If metadata is unavailable, refs do not resolve, or the checkout does not match, report the discrepancy and ask rather than guessing or changing the checkout. Otherwise, ask for the missing fixed point.
-- **Implementation scope:** use the starting revision and exact task-owned changed-file inventory supplied by the caller. The inventory must cover staged, unstaged, and new files, exclude unrelated work, and include tracked-file diffs plus complete contents of new files. Review only that scope. Do not widen it or fall back to the committed-history range. If any required scope material is missing, report what is missing before dispatching reviewers.
+The diff is `git diff --merge-base <fixed-point>` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log <fixed-point>..HEAD --oneline`.
 
-For committed-history mode, capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`. Keep this mode unchanged when it is the requested scope.
-
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty, or confirm the supplied implementation scope is complete and non-empty. A bad ref, empty diff, or incomplete scope should fail here, not inside two parallel sub-agents.
+Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
 
 ### 2. Identify the spec source
 
@@ -62,27 +57,25 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 ### 4. Spawn both sub-agents in parallel
 
-This is review-only: neither reviewer edits files, commits, fixes findings, invokes `code-review` recursively, nor dispatches additional reviewers. Each reviewer performs its assigned axis directly. Implementing agents may address verified findings and commit afterward.
-
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
 
 **Standards sub-agent prompt** should include:
 
-- The full diff command and commit list for committed-history mode, or the starting revision, exact changed-file inventory, tracked diffs, and new-file contents for implementation-scope mode.
+- Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Review only the supplied scope. Do not edit files, commit, invoke `code-review`, or dispatch another reviewer. Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
-- The diff command and commit list, or the supplied starting revision, changed-file inventory, and complete implementation scope.
+- Both diff commands and the commit list.
 - The path or fetched contents of the spec.
-- The brief: "Review only the supplied scope. Do not edit files, commit, invoke `code-review`, or dispatch another reviewer. Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
 If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
 ### 5. Aggregate
 
-Verify each finding's cited location and supporting standard or requirement before reporting it as confirmed. Correct or omit unsupported claims; label claims that cannot be verified. Reconcile the finding count for each axis. Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, apply fixes, or repeat broad reviews until none remain, because the two axes are deliberately separate (see _Why two axes_).
+Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
