@@ -1,0 +1,5 @@
+interface:
+  display_name: "GD Implement Spec"
+  short_description: "Integrate game tickets and verify the parent spec"
+policy:
+  allow_implicit_invocation: false

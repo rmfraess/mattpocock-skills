@@ -1,0 +1,3 @@
+interface:
+  display_name: "GD Code Review"
+  short_description: "Review game changes against project standards and the spec"
