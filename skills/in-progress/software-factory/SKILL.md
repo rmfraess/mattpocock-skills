@@ -1,6 +1,6 @@
 ---
 name: software-factory
-description: "Shared language for designing a software factory: the tasks it runs and the services it plugs into."
+description: Use when designing a software factory's tasks and services.
 disable-model-invocation: true
 ---
 

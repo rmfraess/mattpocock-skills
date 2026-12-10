@@ -1,6 +1,6 @@
 ---
 name: claude-handoff
-description: Hand the current conversation off to a fresh background agent that picks up the work immediately.
+description: Use to hand off this chat to a fresh background agent.
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---

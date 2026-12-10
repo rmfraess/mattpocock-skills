@@ -1,6 +1,6 @@
 ---
 name: writing-beats
-description: Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.
+description: Use to assemble raw notes into a grounded sequence of beats.
 disable-model-invocation: true
 ---
 

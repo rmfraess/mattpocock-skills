@@ -1,6 +1,6 @@
 ---
 name: chief-of-staff
-description: Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.
+description: Use to delegate to subagents and record lessons in a wiki.
 disable-model-invocation: true
 ---
 
